@@ -23,14 +23,14 @@ Latest tag: `v0.0.1`. The version in this tree is `0.1.0` (the first version in 
 
 ## Part of FreeSynergy
 
-FreeSynergy is a family of programs that are free for everyone, forever, and that keep your data yours. The documentation, the manifesto and the overall plan live in [fs-documentation](https://github.com/FreeSynergy/fs-documentation); the reading version is at <https://freesynergy.github.io/fs-documentation/>.
+FreeSynergy is a family of programs that are free for everyone, forever, and that keep your data yours. The documentation, the manifesto and the overall plan live in [fs-documentation](https://github.com/FreeSynergy-Net/fs-documentation); the reading version is at <https://freesynergy.github.io/fs-documentation/>.
 
 ## For developers
 
 - Workspace crates: `fs-ballot` (library) and `fs-ballot-testdata` (test double, `publish = false`). Patterns: Aggregate (`Lane`), Strategy behind a small trait (`Urn`), Facade (`random`, `token`).
 - Gates: `cargo fmt --check`, `cargo clippy --workspace --all-targets --all-features --locked -- -D warnings -W clippy::pedantic`, `cargo test --workspace --all-features --locked`. Minimum Rust 1.89.
 - Licence: MIT OR Apache-2.0. Claude (Anthropic) helped write this code; the work is checked by tests and by an independent review.
-- Origin: the box logic moved out of the survey program [fs-forms](https://github.com/FreeSynergy/fs-forms) (own code).
+- Origin: the box logic moved out of the survey program [fs-forms](https://github.com/FreeSynergy-Net/fs-kernel-forms) (own code).
 
 ---
 
@@ -59,9 +59,9 @@ Letzter Tag: `v0.0.1`. Die Version in diesem Baum ist `0.1.0` (die erste Fassung
 
 ## Teil von FreeSynergy
 
-FreeSynergy ist eine Familie von Programmen, die für alle frei und für immer frei sind und deine Daten bei dir lassen. Dokumentation, Manifest und Gesamtplan liegen in [fs-documentation](https://github.com/FreeSynergy/fs-documentation); die Leseversion ist <https://freesynergy.github.io/fs-documentation/>.
+FreeSynergy ist eine Familie von Programmen, die für alle frei und für immer frei sind und deine Daten bei dir lassen. Dokumentation, Manifest und Gesamtplan liegen in [fs-documentation](https://github.com/FreeSynergy-Net/fs-documentation); die Leseversion ist <https://freesynergy.github.io/fs-documentation/>.
 
 ## Für Entwickelnde
 
 - Workspace-Crates: `fs-ballot` und `fs-ballot-testdata`. Lizenz: MIT OR Apache-2.0. Claude (Anthropic) hat beim Schreiben geholfen; die Arbeit wird durch Tests und eine unabhängige Prüfung abgesichert.
-- Herkunft: die Urnen-Logik stammt aus dem Umfrage-Programm [fs-forms](https://github.com/FreeSynergy/fs-forms) (eigener Code).
+- Herkunft: die Urnen-Logik stammt aus dem Umfrage-Programm [fs-forms](https://github.com/FreeSynergy-Net/fs-kernel-forms) (eigener Code).
