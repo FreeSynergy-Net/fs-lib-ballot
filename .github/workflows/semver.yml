@@ -26,5 +26,5 @@ jobs:
       - name: semver fs-ballot
         uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@2a63db92f5f04c45a3e512978aa65ad78ad143f0
         with:
-          package: fs-ballot
+          package: fs-lib-ballot
           version: "0.1.0"

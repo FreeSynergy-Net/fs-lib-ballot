@@ -7,7 +7,7 @@
 //!
 //! Pattern: Template (one list of checks, run against any implementation of the trait).
 
-use fs_ballot::{Error, Urn, hash_token};
+use fs_lib_ballot::{Error, Urn, hash_token};
 
 /// A failed promise, in words.
 pub type Check = Result<(), String>;
