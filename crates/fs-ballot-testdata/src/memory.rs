@@ -2,7 +2,7 @@
 //!
 //! Pattern: Adapter (the pure [`Lane`] behind the trait [`Urn`]).
 
-use fs_ballot::{Error, Lane, Result, Rows, TokenHash, Urn, hash_token, random};
+use fs_lib_ballot::{Error, Lane, Result, Rows, TokenHash, Urn, hash_token, random};
 
 /// An urn in memory. Nothing is written anywhere.
 #[derive(Debug)]

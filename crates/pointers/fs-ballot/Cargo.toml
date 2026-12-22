@@ -1,0 +1,16 @@
+# generated - do not edit. Written by `fs-release check-pointers --write` from data/rename-stage2-map.toml; removed again when the old name is retired.
+[package]
+name = "fs-ballot"
+version.workspace = true
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Moved to fs-lib-ballot. This crate only re-exports it; switch your dependency to fs-lib-ballot."
+readme = "README.md"
+repository = "https://github.com/FreeSynergy-Net/fs-lib-ballot"
+publish = ["freesynergy"]
+
+[dependencies]
+fs-lib-ballot = { path = "../../../crates/fs-ballot", version = "0.1.1", registry = "freesynergy" }
+
+[features]
+serde = ["fs-lib-ballot/serde"]
