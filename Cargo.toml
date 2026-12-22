@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-ballot", "crates/fs-ballot-testdata", "crates/pointers/*"]
+members = ["crates/fs-ballot", "crates/fs-ballot-testdata"]
 
 [workspace.package]
 version = "0.1.1"

@@ -28,7 +28,3 @@ jobs:
         with:
           package: fs-lib-ballot
           version: "0.1.1"
-      - name: pointer probe (T2, every pointer member compiles against the old public API)
-        uses: FreeSynergy-Net/fs-tool-release/actions/pointer-probe@1784dac791d64527ac885ef7167a63de67a3558a
-        with:
-          repo: fs-lib-ballot

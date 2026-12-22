@@ -6,7 +6,7 @@
 
 ## What it can do today
 
-Latest tag: `v0.0.1`. The version in this tree is `0.1.1` (the crate is now `fs-lib-ballot`; use `fs-lib-ballot` with `version = "0.1"` and `registry = "freesynergy"`; the old name `fs-ballot` is a generated pointer that re-exports it).
+Latest tag: `v0.0.1`. The version in this tree is `0.1.1` (the crate is now `fs-lib-ballot`; use `fs-lib-ballot` with `version = "0.1"` and `registry = "freesynergy"`; the crate was called `fs-ballot` before and that name is not kept).
 
 - `Lane`: the pure logic (pending ballots, released batches, unspent token hashes). `Meta` lets counts travel with a batch.
 - `Urn`: the trait a storage backend implements: `issue_token`, `admit`, `cast`, `release`, `released`, `held_back`, `rows`. `rows` is the stored state as typed rows (no JSON, no blob): pending ballots, batches, token hashes.
