@@ -1,9 +1,9 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-ballot", "crates/fs-ballot-testdata"]
+members = ["crates/fs-ballot", "crates/fs-ballot-testdata", "crates/pointers/*"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 authors = ["FreeSynergy <support@freesynergy.net>"]

@@ -1,6 +1,6 @@
 //! Mutants: urns that break one promise each. The checks must catch every one (and only that one).
-use fs_ballot::{Result, Rows, TokenHash, Urn, hash_token};
-use fs_ballot_testdata::{MemoryUrn, conformance};
+use fs_lib_ballot::{Result, Rows, TokenHash, Urn, hash_token};
+use fs_lib_ballot_testdata::{MemoryUrn, conformance};
 
 #[derive(Clone, Copy, PartialEq)]
 enum Fault {

@@ -2,6 +2,10 @@
 
 Version = tag; all crates of the workspace carry the same version (ADR 0064, number scheme 0.N.x: appending = x, a break = N). No tag is set by the work branch.
 
+## 0.1.1
+
+- Renamed (name wave, stage 2): `fs-ballot` is now `fs-lib-ballot`. The version line continues (0.1.0 -> 0.1.1); each old name gets one generated pointer version 0.1.1 that only re-exports the new crate, so old requirements keep working. No code change. Written with AI help (Claude Sonnet 5.5, worker).
+
 ## 0.1.0
 
 ### English
