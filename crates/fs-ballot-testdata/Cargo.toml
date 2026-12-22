@@ -1,6 +1,6 @@
 [package]
 name = "fs-lib-ballot-testdata"
-description = "Test double for fs-ballot: an in-memory urn (MemoryUrn) and the conformance checks every Urn implementation must pass"
+description = "Test double for fs-lib-ballot: an in-memory urn (MemoryUrn) and the conformance checks every Urn implementation must pass"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

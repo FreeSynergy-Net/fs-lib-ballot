@@ -2,16 +2,16 @@
 
 **A building block. A vote goes in and cannot be traced back to the person, and each invited person can vote once.**
 
-`fs-ballot` is a small Rust library for the box that collects anonymous ballots. Every invited person gets a one-time token. The box keeps only the hash of the token, in a sorted list apart from the ballots, and removes the hash when the token is used. A ballot goes in at a random position, with no person, no time and no id. Ballots come out only in shuffled batches of at least a minimum group size, so a group of one cannot reveal one person's choice.
+`fs-lib-ballot` is a small Rust library for the box that collects anonymous ballots. Every invited person gets a one-time token. The box keeps only the hash of the token, in a sorted list apart from the ballots, and removes the hash when the token is used. A ballot goes in at a random position, with no person, no time and no id. Ballots come out only in shuffled batches of at least a minimum group size, so a group of one cannot reveal one person's choice.
 
 ## What it can do today
 
-Latest tag: `v0.0.1`. The version in this tree is `0.1.1` (the crate is now `fs-lib-ballot`; use `fs-lib-ballot` with `version = "0.1"` and `registry = "freesynergy"`; the crate was called `fs-ballot` before and that name is not kept).
+Latest tag: `v0.1.0` (published as `fs-ballot`). The version in this tree is `0.1.1` (the crate is now `fs-lib-ballot`; use `fs-lib-ballot` with `version = "0.1"` and `registry = "freesynergy"`; the crate was called `fs-ballot` before and that name is not kept).
 
 - `Lane`: the pure logic (pending ballots, released batches, unspent token hashes). `Meta` lets counts travel with a batch.
 - `Urn`: the trait a storage backend implements: `issue_token`, `admit`, `cast`, `release`, `released`, `held_back`, `rows`. `rows` is the stored state as typed rows (no JSON, no blob): pending ballots, batches, token hashes.
 - Tokens: 256 random bits from the operating system (`getrandom`), hashed with SHA-256.
-- `fs-ballot-testdata` (a test double, not published): `MemoryUrn` and the conformance checks every `Urn` must pass: once only, unknown token, no link between token and ballot, random order, minimum group, stages. The tests also hold four mutants (a token that is not spent, an ignored minimum group, ballots in arrival order, a log of token hashes); each one is caught.
+- `fs-lib-ballot-testdata` (a test double, not published): `MemoryUrn` and the conformance checks every `Urn` must pass: once only, unknown token, no link between token and ballot, random order, minimum group, stages. The tests also hold four mutants (a token that is not spent, an ignored minimum group, ballots in arrival order, a log of token hashes); each one is caught.
 - Optional feature `serde`: `Lane` and `Batch` can be written by a caller that keeps them in a document store.
 
 ## What it does not do
@@ -27,7 +27,7 @@ FreeSynergy is a family of programs that are free for everyone, forever, and tha
 
 ## For developers
 
-- Workspace crates: `fs-ballot` (library) and `fs-ballot-testdata` (test double, `publish = false`). Patterns: Aggregate (`Lane`), Strategy behind a small trait (`Urn`), Facade (`random`, `token`).
+- Workspace crates: `fs-lib-ballot` (library) and `fs-lib-ballot-testdata` (test double, `publish = false`). Patterns: Aggregate (`Lane`), Strategy behind a small trait (`Urn`), Facade (`random`, `token`).
 - Gates: `cargo fmt --check`, `cargo clippy --workspace --all-targets --all-features --locked -- -D warnings -W clippy::pedantic`, `cargo test --workspace --all-features --locked`. Minimum Rust 1.89.
 - Licence: MIT OR Apache-2.0. Claude (Anthropic) helped write this code; the work is checked by tests and by an independent review.
 - Origin: the box logic moved out of the survey program [fs-forms](https://github.com/FreeSynergy-Net/fs-kernel-forms) (own code).
@@ -38,16 +38,16 @@ FreeSynergy is a family of programs that are free for everyone, forever, and tha
 
 **Ein Baustein. Eine Stimme geht hinein und lässt sich nicht auf die Person zurückführen; jede eingeladene Person kann einmal abstimmen.**
 
-`fs-ballot` ist eine kleine Rust-Bibliothek für die Urne, die anonyme Stimmzettel sammelt. Jede eingeladene Person bekommt ein Einmal-Token. Die Urne behält nur den Hash des Tokens, in einer sortierten Liste getrennt von den Stimmzetteln, und entfernt ihn, sobald das Token benutzt ist. Ein Stimmzettel geht an einer Zufallsstelle hinein, ohne Person, ohne Zeit und ohne Kennung. Stimmzettel kommen nur in gemischten Stapeln von mindestens der Mindestgruppen-Größe heraus; so verrät eine Gruppe von einer Person nicht deren Wahl.
+`fs-lib-ballot` ist eine kleine Rust-Bibliothek für die Urne, die anonyme Stimmzettel sammelt. Jede eingeladene Person bekommt ein Einmal-Token. Die Urne behält nur den Hash des Tokens, in einer sortierten Liste getrennt von den Stimmzetteln, und entfernt ihn, sobald das Token benutzt ist. Ein Stimmzettel geht an einer Zufallsstelle hinein, ohne Person, ohne Zeit und ohne Kennung. Stimmzettel kommen nur in gemischten Stapeln von mindestens der Mindestgruppen-Größe heraus; so verrät eine Gruppe von einer Person nicht deren Wahl.
 
 ## Was heute geht
 
-Letzter Tag: `v0.0.1`. Die Version in diesem Baum ist `0.1.1` (das Crate heißt jetzt `fs-lib-ballot`; der alte Name `fs-ballot` ist ein erzeugter Verweis darauf).
+Letzter Tag: `v0.1.0` (veröffentlicht als `fs-ballot`). Die Version in diesem Baum ist `0.1.1` (das Crate heißt jetzt `fs-lib-ballot`; der alte Name `fs-ballot` endet bei v0.1.0 und wird nicht weitergeführt).
 
 - `Lane`: die reine Logik (wartende Stimmzettel, freigegebene Stapel, unverbrauchte Token-Hashes). `Meta` lässt Zählwerte mit einem Stapel mitreisen.
 - `Urn`: der Trait, den ein Speicher umsetzt: `issue_token`, `admit`, `cast`, `release`, `released`, `held_back`, `rows`. `rows` ist der gespeicherte Zustand als typisierte Zeilen (kein JSON, kein Blob).
 - Tokens: 256 Zufallsbits vom Betriebssystem, mit SHA-256 gehasht.
-- `fs-ballot-testdata` (Test-Attrappe, nicht veröffentlicht): `MemoryUrn` und die Konformitätstests: nur einmal, unbekanntes Token, kein Zusammenhang Token-Stimme, Zufallsreihenfolge, Mindestgruppe, Stufen. Dazu vier Mutanten, die alle erkannt werden.
+- `fs-lib-ballot-testdata` (Test-Attrappe, nicht veröffentlicht): `MemoryUrn` und die Konformitätstests: nur einmal, unbekanntes Token, kein Zusammenhang Token-Stimme, Zufallsreihenfolge, Mindestgruppe, Stufen. Dazu vier Mutanten, die alle erkannt werden.
 - Optionales Feature `serde` für Aufrufer, die die `Lane` in einem Dokumentspeicher halten.
 
 ## Was es nicht tut
@@ -63,5 +63,5 @@ FreeSynergy ist eine Familie von Programmen, die für alle frei und für immer f
 
 ## Für Entwickelnde
 
-- Workspace-Crates: `fs-ballot` und `fs-ballot-testdata`. Lizenz: MIT OR Apache-2.0. Claude (Anthropic) hat beim Schreiben geholfen; die Arbeit wird durch Tests und eine unabhängige Prüfung abgesichert.
+- Workspace-Crates: `fs-lib-ballot` und `fs-lib-ballot-testdata`. Lizenz: MIT OR Apache-2.0. Claude (Anthropic) hat beim Schreiben geholfen; die Arbeit wird durch Tests und eine unabhängige Prüfung abgesichert.
 - Herkunft: die Urnen-Logik stammt aus dem Umfrage-Programm [fs-forms](https://github.com/FreeSynergy-Net/fs-kernel-forms) (eigener Code).

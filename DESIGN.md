@@ -1,6 +1,6 @@
-# fs-ballot: Design
+# fs-lib-ballot: Design
 
-`fs-ballot` is the anonymous urn of FreeSynergy: the box that collects ballots without a log. It is used by `fs-forms` (anonymous surveys) and `fs-decisions` (anonymous decisions), and can be used by anyone. Counting is `fs-tally`; who may vote and the smallest group are decided by the program before the vote (decision b7, 17.11.).
+`fs-lib-ballot` is the anonymous urn of FreeSynergy: the box that collects ballots without a log. It is used by `fs-forms` (anonymous surveys) and `fs-decisions` (anonymous decisions), and can be used by anyone. Counting is `fs-tally`; who may vote and the smallest group are decided by the program before the vote (decision b7, 17.11.).
 
 ## Place in the family (whose data?)
 
@@ -16,7 +16,7 @@ A library has no data of its own. The urn holds ballots and token hashes of a pr
 
 `Lane` is the pure logic; `Urn` is the trait a backend implements; `Urn::rows` is the typed view of the stored state. There is no JSON column: a backend writes these three kinds of rows as typed columns (ADR 0086; memory "typed storage").
 
-## Promises of `Urn` (checked by `fs-ballot-testdata::conformance`)
+## Promises of `Urn` (checked by `fs-lib-ballot-testdata::conformance`)
 
 1. Once: a token buys one ballot; a second cast and a never-issued token are refused alike (`TokenUnknownOrSpent`), and a refusal changes nothing.
 2. No link: a spent token leaves no trace; hashes are sorted (the order tells nothing about who was invited when); `cast` gives no receipt; ballots enter at a random position and leave shuffled.
