@@ -1,4 +1,4 @@
-//! `fs-ballot`: an anonymous ballot box without a log, with one-time tokens and a minimum group.
+//! `fs-lib-ballot`: an anonymous ballot box without a log, with one-time tokens and a minimum group.
 //!
 //! The voter holds a token; the urn keeps only `sha256(token)` (a sorted list, apart from the ballots).
 //! A ballot goes in at a random position, without person, time or id. Ballots come out only in shuffled
